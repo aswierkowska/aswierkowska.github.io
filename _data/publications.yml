@@ -34,7 +34,7 @@ main:
 
 under_submission:
   - title: "RushHour: A Dynamically Reconfigurable Lattice-Surgery Architecture"
-    authors: "Noah Tornow, <strong>Aleksandra Świerkowska</strong>, Peter Wegmann, Pramod Bhatotia"
+    authors: "Nathaniel Tornow, <strong>Aleksandra Świerkowska</strong>, Peter Wegmann, Pramod Bhatotia"
     conference: "arXiv:2608.18985."
     venue_short: "arXiv"
     pdf: "https://arxiv.org/abs/2608.18985"
@@ -46,7 +46,7 @@ under_submission:
     pdf: "https://arxiv.org/abs/2608.03315"
 
   - title: "Zero-G: A Pre-Decoder-Aware Decoder for Quantum Error Correction"
-    authors: "Peter Wegmann, Theodoros Augoustis, <strong>Aleksandra Świerkowska</strong>, Emmanouil Giortamis, Pramod Bhatotia"
+    authors: "Peter Wegmann, Theofilos Augoustis, <strong>Aleksandra Świerkowska</strong>, Emmanouil Giortamis, Pramod Bhatotia"
     conference: "arXiv:2608.02030."
     venue_short: "arXiv"
     pdf: "https://arxiv.org/abs/2608.02030"
