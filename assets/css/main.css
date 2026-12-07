@@ -68,6 +68,7 @@ body {
   color: var(--global-text-color);
   background-color: var(--global-bg-color);
   -webkit-font-smoothing: antialiased;
+  overflow-wrap: break-word;
 }
 
 .container {
@@ -113,6 +114,10 @@ hr { height: 1px; border: 0; background-color: var(--global-divider-color); marg
 }
 
 .navbar-brand {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
   font-size: 1.15rem;
   font-weight: 300;
   color: var(--global-text-color-strong);
@@ -125,6 +130,7 @@ hr { height: 1px; border: 0; background-color: var(--global-divider-color); marg
 .navbar-nav {
   display: flex;
   align-items: center;
+  flex: 0 0 auto;
   gap: 0.25rem;
   margin-left: auto;
   padding: 0;
@@ -189,6 +195,8 @@ hr { height: 1px; border: 0; background-color: var(--global-divider-color); marg
   letter-spacing: -0.01em;
 }
 .post-title .name-first { font-weight: 700; }
+/* Keep the whole name one flex item so it wraps as text, not one word per line. */
+.post-title .title-text { min-width: 0; }
 .post-title .title-pdf { margin-left: auto; font-size: 1.5rem; }
 
 .about-title-affiliation {
@@ -448,8 +456,10 @@ footer.sticky-bottom a:hover { color: var(--global-theme-color); border-bottom: 
 /* ------------------------------------------------------------ responsive */
 
 @media (max-width: 700px) {
-  .post-title { font-size: 2rem; }
+  .post-title { font-size: 2rem; line-height: 1.15; }
   .post-title .title-pdf { margin-left: 0.5rem; }
+
+  .about-title-affiliation { font-size: 1rem; }
 
   .profile {
     float: none;
@@ -466,15 +476,32 @@ footer.sticky-bottom a:hover { color: var(--global-theme-color); border-bottom: 
     margin-bottom: 0.35rem;
   }
 
+  /* A zero-basis flex item never wraps onto its own line, so it would sit at
+     zero width beside the full-width date column and overflow the viewport. */
+  .cv-body,
+  .pub-body {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+
   .location { display: inline-block; margin-left: 0.6rem; }
 
   .skill-row .skill-label { flex: 0 0 100%; }
+  .skill-row > div { flex: 1 1 100%; max-width: 100%; }
 
   .navbar .container { gap: 0.25rem; }
   .navbar-brand { font-size: 1rem; }
   .nav-link { padding: 0.5rem 0.4rem; font-size: 0.88rem; }
 }
 
+@media (max-width: 480px) {
+  /* Keep every nav item on screen on the narrowest phones. */
+  .navbar .container { gap: 0.4rem; }
+  .nav-link { padding: 0.5rem 0.3rem; font-size: 0.82rem; }
+  #theme-toggle { width: 1.7rem; height: 1.7rem; margin-left: 0.1rem; font-size: 0.85rem; }
+}
+
 @media (max-width: 420px) {
+  .navbar-brand { font-size: 1rem; }
   .navbar-brand .brand-last { display: none; }
 }
